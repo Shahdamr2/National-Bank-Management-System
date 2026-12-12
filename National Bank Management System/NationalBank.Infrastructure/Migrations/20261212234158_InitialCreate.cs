@@ -3,6 +3,8 @@ using Microsoft.EntityFrameworkCore.Migrations;
 
 #nullable disable
 
+#pragma warning disable CA1814 // Prefer jagged arrays over multidimensional
+
 namespace NationalBank.Infrastructure.Migrations
 {
     /// <inheritdoc />
@@ -15,8 +17,7 @@ namespace NationalBank.Infrastructure.Migrations
                 name: "Branches",
                 columns: table => new
                 {
-                    Code = table.Column<int>(type: "int", nullable: false)
-                        .Annotation("SqlServer:Identity", "1, 1"),
+                    Code = table.Column<string>(type: "nvarchar(10)", maxLength: 10, nullable: false),
                     Name = table.Column<string>(type: "nvarchar(100)", maxLength: 100, nullable: false),
                     Address = table.Column<string>(type: "nvarchar(200)", maxLength: 200, nullable: false),
                     PhoneNumber = table.Column<string>(type: "nvarchar(15)", maxLength: 15, nullable: false)
@@ -53,7 +54,7 @@ namespace NationalBank.Infrastructure.Migrations
                     CurrentBalance = table.Column<decimal>(type: "decimal(18,2)", nullable: false),
                     AccountType = table.Column<int>(type: "int", nullable: false),
                     OpeningDate = table.Column<DateTime>(type: "datetime2", nullable: false),
-                    BranchCode = table.Column<int>(type: "int", nullable: false)
+                    BranchCode = table.Column<string>(type: "nvarchar(10)", maxLength: 10, nullable: false)
                 },
                 constraints: table =>
                 {
@@ -76,7 +77,7 @@ namespace NationalBank.Infrastructure.Migrations
                     Email = table.Column<string>(type: "nvarchar(100)", maxLength: 100, nullable: false),
                     PhoneNumber = table.Column<string>(type: "nvarchar(15)", maxLength: 15, nullable: false),
                     HireDate = table.Column<DateTime>(type: "datetime2", nullable: false),
-                    BranchCode = table.Column<int>(type: "int", nullable: false)
+                    BranchCode = table.Column<string>(type: "nvarchar(10)", maxLength: 10, nullable: false)
                 },
                 constraints: table =>
                 {
@@ -138,6 +139,20 @@ namespace NationalBank.Infrastructure.Migrations
                         principalColumn: "AccountNumber",
                         onDelete: ReferentialAction.Cascade);
                 });
+
+            migrationBuilder.InsertData(
+                table: "Branches",
+                columns: new[] { "Code", "Address", "Name", "PhoneNumber" },
+                values: new object[,]
+                {
+                    { "ALX-01", "Alexandria", "Alexandria Branch", "01098765432" },
+                    { "CAI-01", "Cairo", "Cairo Main Branch", "01012345678" }
+                });
+
+            migrationBuilder.InsertData(
+                table: "Managers",
+                columns: new[] { "Id", "BranchCode", "Email", "FullName", "HireDate", "PhoneNumber" },
+                values: new object[] { 1, "CAI-01", "shahd.amr@example.com", "Shahd Amr", new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), "01000000000" });
 
             migrationBuilder.CreateIndex(
                 name: "IX_Accounts_BranchCode",

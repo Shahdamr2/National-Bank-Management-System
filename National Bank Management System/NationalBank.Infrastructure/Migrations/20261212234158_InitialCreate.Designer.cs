@@ -12,7 +12,7 @@ using NationalBank.Infrastructure.Data;
 namespace NationalBank.Infrastructure.Migrations
 {
     [DbContext(typeof(NationalBankContext))]
-    [Migration("20261212231718_InitialCreate")]
+    [Migration("20261212234158_InitialCreate")]
     partial class InitialCreate
     {
         /// <inheritdoc />
@@ -33,8 +33,10 @@ namespace NationalBank.Infrastructure.Migrations
                     b.Property<int>("AccountType")
                         .HasColumnType("int");
 
-                    b.Property<int>("BranchCode")
-                        .HasColumnType("int");
+                    b.Property<string>("BranchCode")
+                        .IsRequired()
+                        .HasMaxLength(10)
+                        .HasColumnType("nvarchar(10)");
 
                     b.Property<decimal>("CurrentBalance")
                         .HasColumnType("decimal(18,2)");
@@ -51,11 +53,9 @@ namespace NationalBank.Infrastructure.Migrations
 
             modelBuilder.Entity("NationalBank.Domain.Entities.Branch", b =>
                 {
-                    b.Property<int>("Code")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("int");
-
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Code"));
+                    b.Property<string>("Code")
+                        .HasMaxLength(10)
+                        .HasColumnType("nvarchar(10)");
 
                     b.Property<string>("Address")
                         .IsRequired()
@@ -75,6 +75,22 @@ namespace NationalBank.Infrastructure.Migrations
                     b.HasKey("Code");
 
                     b.ToTable("Branches");
+
+                    b.HasData(
+                        new
+                        {
+                            Code = "CAI-01",
+                            Address = "Cairo",
+                            Name = "Cairo Main Branch",
+                            PhoneNumber = "01012345678"
+                        },
+                        new
+                        {
+                            Code = "ALX-01",
+                            Address = "Alexandria",
+                            Name = "Alexandria Branch",
+                            PhoneNumber = "01098765432"
+                        });
                 });
 
             modelBuilder.Entity("NationalBank.Domain.Entities.Customer", b =>
@@ -153,8 +169,10 @@ namespace NationalBank.Infrastructure.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
-                    b.Property<int>("BranchCode")
-                        .HasColumnType("int");
+                    b.Property<string>("BranchCode")
+                        .IsRequired()
+                        .HasMaxLength(10)
+                        .HasColumnType("nvarchar(10)");
 
                     b.Property<string>("Email")
                         .IsRequired()
@@ -180,6 +198,17 @@ namespace NationalBank.Infrastructure.Migrations
                         .IsUnique();
 
                     b.ToTable("Managers");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            BranchCode = "CAI-01",
+                            Email = "shahd.amr@example.com",
+                            FullName = "Shahd Amr",
+                            HireDate = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            PhoneNumber = "01000000000"
+                        });
                 });
 
             modelBuilder.Entity("NationalBank.Domain.Entities.Transaction", b =>

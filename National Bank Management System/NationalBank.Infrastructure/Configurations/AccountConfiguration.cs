@@ -14,7 +14,10 @@ namespace NationalBank.Infrastructure.Configurations
             builder.HasKey(a => a.AccountNumber);
             builder.Property(a => a.AccountType).IsRequired();
             builder.Property(a => a.OpeningDate).IsRequired();
-          
+            builder.Property(a => a.BranchCode)
+                .IsRequired()
+                .HasMaxLength(10);
+
             builder.HasOne(a => a.Branch)
                 .WithMany(b => b.Accounts)
                 .HasForeignKey(a => a.BranchCode);

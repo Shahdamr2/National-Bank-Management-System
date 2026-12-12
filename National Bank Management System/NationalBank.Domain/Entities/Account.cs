@@ -14,7 +14,7 @@ namespace NationalBank.Domain.Entities
         public DateTime OpeningDate { get; set; }
         //Relationship with Branch
 
-        public int BranchCode { get; set; }
+        public string BranchCode { get; set; }
         public Branch Branch { get; set; }
 
         //Relationship with CustomerAccount
