@@ -1,3 +1,6 @@
 <Solution>
-  <Project Path="National Bank Management System/National Bank Management System.csproj" />
+  <Project Path="National Bank Management System/NationalBank.Presentation.csproj" />
+  <Project Path="NationalBank.Application/NationalBank.Application.csproj" />
+  <Project Path="NationalBank.Domain/NationalBank.Domain.csproj" />
+  <Project Path="NationalBank.Infrastructure/NationalBank.Infrastructure.csproj" />
 </Solution>
