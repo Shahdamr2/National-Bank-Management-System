@@ -6,7 +6,8 @@ namespace NationalBank.Domain.Enums
 {
     public enum AccountType
     {
-        Checking,
-        Savings
+        Savings,
+        Current,
+        Business
     }
 }

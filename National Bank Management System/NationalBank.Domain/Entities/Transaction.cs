@@ -13,5 +13,9 @@ namespace NationalBank.Domain.Entities
         public string Note { get; set; }
         public TransactionType TransactionType { get; set; }
 
+        //Relationship with Account
+        public string AccountNumber { get; set; }
+        public Account Account { get; set; }
+
     }
 }

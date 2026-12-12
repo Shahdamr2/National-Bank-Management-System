@@ -12,6 +12,9 @@ namespace NationalBank.Domain.Entities
         public string Email { get; set; }
         public string PhoneNumber { get; set; }
         public DateTime HireDate { get; set; }
-        
+        //Relationship with branch
+        public int BranchCode { get; set; }
+        public Branch Branch { get; set; }
+
     }
 }

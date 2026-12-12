@@ -12,6 +12,15 @@ namespace NationalBank.Domain.Entities
         public AccountType AccountType { get; set; }
 
         public DateTime OpeningDate { get; set; }
+        //Relationship with Branch
 
+        public int BranchCode { get; set; }
+        public Branch Branch { get; set; }
+
+        //Relationship with CustomerAccount
+        public ICollection<CustomerAccount> CustomerAccounts { get; set; } = new List<CustomerAccount>();
+
+        //Relationship with Transaction
+        public ICollection<Transaction> Transactions { get; set; } = new List<Transaction>();
     }
 }
