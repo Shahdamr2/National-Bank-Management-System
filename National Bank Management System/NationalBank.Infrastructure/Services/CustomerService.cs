@@ -8,9 +8,15 @@ using System.Text;
 
 namespace NationalBank.Infrastructure.Services
 {
+
     public class CustomerService : ICustomerService
     {
         private readonly NationalBankContext _context;
+
+        public CustomerService(NationalBankContext context)
+        {
+            _context = context;
+        }
 
         public async Task AddCustomerAsync(Customer customer)
         {

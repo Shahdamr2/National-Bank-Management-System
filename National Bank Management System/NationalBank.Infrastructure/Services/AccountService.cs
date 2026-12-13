@@ -1,4 +1,5 @@
-﻿using Microsoft.EntityFrameworkCore;
+﻿
+using Microsoft.EntityFrameworkCore;
 using NationalBank.Application.Interfaces;
 using NationalBank.Domain.Entities;
 using NationalBank.Domain.Enums;
@@ -15,6 +16,7 @@ namespace NationalBank.Infrastructure.Services
             _context = context;
         }
 
+        // Option 2: Open New Account
         public async Task OpenAccountForCustomerAsync(
             string accountNumber,
             AccountType accountType,
@@ -22,26 +24,22 @@ namespace NationalBank.Infrastructure.Services
             int customerId,
             OwnershipType ownershipType)
         {
-            // Check if branch exists
             var branch = await _context.Branches.FindAsync(branchCode);
 
             if (branch == null)
                 throw new InvalidOperationException("Branch does not exist.");
 
-            // Check if customer exists
             var customer = await _context.Customers.FindAsync(customerId);
 
             if (customer == null)
                 throw new InvalidOperationException("Customer does not exist.");
 
-            // Check if account number already exists
             var accountExists = await _context.Accounts
                 .AnyAsync(a => a.AccountNumber == accountNumber);
 
             if (accountExists)
                 throw new InvalidOperationException("Account number already exists.");
 
-            // Create Account
             var account = new Account
             {
                 AccountNumber = accountNumber,
@@ -51,7 +49,6 @@ namespace NationalBank.Infrastructure.Services
                 OpeningDate = DateTime.Now
             };
 
-            // Create CustomerAccount
             var customerAccount = new CustomerAccount
             {
                 CustomerId = customerId,
@@ -66,7 +63,12 @@ namespace NationalBank.Infrastructure.Services
 
             await _context.SaveChangesAsync();
         }
-        public async Task UpdateAccountStatusAsync(string accountNumber, int customerId)
+
+        // Option 3: Update Account Status
+        public async Task UpdateAccountStatusAsync(
+            string accountNumber,
+            int customerId,
+            AccountStatus newStatus)
         {
             var customerAccount = await _context.CustomerAccounts
                 .FindAsync(customerId, accountNumber);
@@ -75,14 +77,15 @@ namespace NationalBank.Infrastructure.Services
                 throw new InvalidOperationException(
                     "Customer account relationship does not exist.");
 
-            customerAccount.AccountStatus =
-                customerAccount.AccountStatus == AccountStatus.Active
-                    ? AccountStatus.Closed
-                    : AccountStatus.Active;
+            customerAccount.AccountStatus = newStatus;
 
             await _context.SaveChangesAsync();
         }
-        public async Task RemoveAccountFromCustomerAsync(string accountNumber, int customerId)
+
+        // Option 4: Remove Account from Customer
+        public async Task RemoveAccountFromCustomerAsync(
+            string accountNumber,
+            int customerId)
         {
             var customerAccount = await _context.CustomerAccounts
                 .FindAsync(customerId, accountNumber);
@@ -91,7 +94,24 @@ namespace NationalBank.Infrastructure.Services
                 throw new InvalidOperationException(
                     "Customer account relationship does not exist.");
 
+            // Check if another customer owns this account
+            bool hasOtherOwners = await _context.CustomerAccounts
+                .AnyAsync(ca =>
+                    ca.AccountNumber == accountNumber &&
+                    ca.CustomerId != customerId);
+
             _context.CustomerAccounts.Remove(customerAccount);
+
+            if (!hasOtherOwners)
+            {
+                var account = await _context.Accounts
+                    .FindAsync(accountNumber);
+
+                if (account != null)
+                {
+                    _context.Accounts.Remove(account);
+                }
+            }
 
             await _context.SaveChangesAsync();
         }

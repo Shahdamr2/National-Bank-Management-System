@@ -1,4 +1,5 @@
-﻿using NationalBank.Domain.Enums;
+﻿
+using NationalBank.Domain.Enums;
 
 namespace NationalBank.Application.Interfaces
 {
@@ -11,9 +12,13 @@ namespace NationalBank.Application.Interfaces
             int customerId,
             OwnershipType ownershipType);
 
-        Task UpdateAccountStatusAsync(string accountNumber, int customerId);
+        Task UpdateAccountStatusAsync(
+            string accountNumber,
+            int customerId,
+            AccountStatus newStatus);
 
-        Task RemoveAccountFromCustomerAsync(string accountNumber, int customerId);
-
+        Task RemoveAccountFromCustomerAsync(
+            string accountNumber,
+            int customerId);
     }
 }
