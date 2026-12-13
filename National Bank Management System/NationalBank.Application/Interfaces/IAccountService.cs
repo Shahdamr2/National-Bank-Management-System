@@ -11,5 +11,7 @@ namespace NationalBank.Application.Interfaces
             int customerId,
             OwnershipType ownershipType);
 
+        Task UpdateAccountStatusAsync(string accountNumber, int customerId);
+
     }
 }

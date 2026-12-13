@@ -66,6 +66,21 @@ namespace NationalBank.Infrastructure.Services
 
             await _context.SaveChangesAsync();
         }
+        public async Task UpdateAccountStatusAsync(string accountNumber, int customerId)
+        {
+            var customerAccount = await _context.CustomerAccounts
+                .FindAsync(customerId, accountNumber);
 
+            if (customerAccount == null)
+                throw new InvalidOperationException(
+                    "Customer account relationship does not exist.");
+
+            customerAccount.AccountStatus =
+                customerAccount.AccountStatus == AccountStatus.Active
+                    ? AccountStatus.Closed
+                    : AccountStatus.Active;
+
+            await _context.SaveChangesAsync();
+        }
     }
 }
