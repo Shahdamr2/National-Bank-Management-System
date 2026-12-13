@@ -13,5 +13,7 @@ namespace NationalBank.Application.Interfaces
 
         Task UpdateAccountStatusAsync(string accountNumber, int customerId);
 
+        Task RemoveAccountFromCustomerAsync(string accountNumber, int customerId);
+
     }
 }

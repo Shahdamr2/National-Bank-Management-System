@@ -82,5 +82,18 @@ namespace NationalBank.Infrastructure.Services
 
             await _context.SaveChangesAsync();
         }
+        public async Task RemoveAccountFromCustomerAsync(string accountNumber, int customerId)
+        {
+            var customerAccount = await _context.CustomerAccounts
+                .FindAsync(customerId, accountNumber);
+
+            if (customerAccount == null)
+                throw new InvalidOperationException(
+                    "Customer account relationship does not exist.");
+
+            _context.CustomerAccounts.Remove(customerAccount);
+
+            await _context.SaveChangesAsync();
+        }
     }
 }
